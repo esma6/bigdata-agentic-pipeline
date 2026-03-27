@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-03-27T10:04:05.715169",
+  "table": {
+    "metric": [
+      "Latency (ms)",
+      "Anomaly Rate (%)",
+      "Partitions",
+      "Response Time (s)"
+    ],
+    "without_agent_baseline": [
+      1146.2,
+      78.83,
+      10,
+      "inf (no agent)"
+    ],
+    "with_agent": [
+      842,
+      83.12,
+      64,
+      129.78
+    ],
+    "improvement": [
+      "+20.9%",
+      "-9.76pp",
+      "auto-tuned",
+      "automated"
+    ]
+  },
+  "agent_steps": 9,
+  "raw_baseline": {
+    "avg_latency_ms": 1146.2,
+    "p95_latency_ms": 1317,
+    "avg_anomaly_rate": 0.7883,
+    "avg_partitions": 10,
+    "avg_throughput": 8880.2,
+    "run_id": "baseline_20260327_094704",
+    "mode": "baseline",
+    "duration": 120,
+    "samples": 12
+  },
+  "raw_agent": {
+    "run_id": "agent_20260327_100014",
+    "mode": "agent",
+    "agent_elapsed_sec": 129.78,
+    "agent_steps": 9,
+    "agent_status": "completed",
+    "before": {
+      "latency_ms": 1064,
+      "anomaly_rate": 0.7336,
+      "partitions": 32
+    },
+    "after": {
+      "latency_ms": 842,
+      "anomaly_rate": 0.8312,
+      "partitions": 64
+    },
+    "improvements": {
+      "latency_delta_ms": 222,
+      "latency_pct": 20.86,
+      "anomaly_rate_delta": -0.09760000000000002
+    },
+    "decisions": [],
+    "steps_log": [
+      {
+        "step": 1,
+        "action": "get_metrics",
+        "params": {},
+        "observation": "{\n  \"timestamp\": \"2026-03-27T07:00:01.596791\",\n  \"anomaly_rate\": 0.7336,\n  \"anomaly_count\": 168,\n  \"total_zones\": 229,\n  \"max_surge\": 113.923,\n  \"avg_fare\": 20.981,\n  \"processing_latency_ms\": 1064,\n  \"spark_partitions\": 32,\n  \"batch_interval_sec\": 30,\n  \"situation_dist\": {\n    \"NORMAL\": 61,\n    \"TRAFFIC_CONGESTION\": 13,\n    \"FARE_SPIKE\": 27,\n    \"LOW_DEMAND\": 52,\n    \"CRITICAL_ANOMALY\": 76\n  },\n  \"top_anomalies\": [\n    {\n      \"zone\": \"142\",\n      \"hour\": 22,\n      \"situation\": \"CRITICAL_ANOMALY"
+      },
+      {
+        "step": 2,
+        "action": "scale_spark_partitions",
+        "params": {
+          "n": 64
+        },
+        "observation": "{\n  \"status\": \"applied\",\n  \"old_partitions\": 32,\n  \"new_partitions\": 64,\n  \"note\": \"Spark ConfigWatcher'\u0131 5s i\u00e7inde alg\u0131lar. Etkiyi g\u00f6rmek i\u00e7in get_metrics() \u00e7a\u011f\u0131r.\"\n}"
+      },
+      {
+        "step": 3,
+        "action": "check_result",
+        "params": {
+          "wait_seconds": 40
+        },
+        "observation": "{\n  \"timestamp\": \"2026-03-27T07:00:31.730661\",\n  \"processing_latency_ms\": 1008,\n  \"anomaly_rate\": 0.6746,\n  \"spark_partitions\": 64,\n  \"batch_interval_sec\": 30,\n  \"note\": \"Bu ger\u00e7ek \u00f6l\u00e7\u00fcm \u2014 Spark'\u0131n raporlad\u0131\u011f\u0131 batch s\u00fcresi.\"\n}"
+      },
+      {
+        "step": 4,
+        "action": "set_batch_interval",
+        "params": {
+          "seconds": 45
+        },
+        "observation": "{\n  \"status\": \"applied\",\n  \"old_interval_sec\": 30,\n  \"new_interval_sec\": 45\n}"
+      },
+      {
+        "step": 5,
+        "action": "check_result",
+        "params": {
+          "wait_seconds": 40
+        },
+        "observation": "{\n  \"timestamp\": \"2026-03-27T07:01:31.445848\",\n  \"processing_latency_ms\": 931,\n  \"anomaly_rate\": 0.7833,\n  \"spark_partitions\": 64,\n  \"batch_interval_sec\": 45,\n  \"note\": \"Bu ger\u00e7ek \u00f6l\u00e7\u00fcm \u2014 Spark'\u0131n raporlad\u0131\u011f\u0131 batch s\u00fcresi.\"\n}"
+      },
+      {
+        "step": 6,
+        "action": "set_batch_interval",
+        "params": {
+          "seconds": 30
+        },
+        "observation": "{\n  \"status\": \"applied\",\n  \"old_interval_sec\": 45,\n  \"new_interval_sec\": 30\n}"
+      },
+      {
+        "step": 7,
+        "action": "check_result",
+        "params": {
+          "wait_seconds": 40
+        },
+        "observation": "{\n  \"timestamp\": \"2026-03-27T07:02:01.361947\",\n  \"processing_latency_ms\": 808,\n  \"anomaly_rate\": 0.8238,\n  \"spark_partitions\": 64,\n  \"batch_interval_sec\": 30,\n  \"note\": \"Bu ger\u00e7ek \u00f6l\u00e7\u00fcm \u2014 Spark'\u0131n raporlad\u0131\u011f\u0131 batch s\u00fcresi.\"\n}"
+      },
+      {
+        "step": 8,
+        "action": "get_metrics",
+        "params": {},
+        "observation": "{\n  \"timestamp\": \"2026-03-27T07:02:01.361947\",\n  \"anomaly_rate\": 0.8238,\n  \"anomaly_count\": 201,\n  \"total_zones\": 244,\n  \"max_surge\": 81.917,\n  \"avg_fare\": 24.805,\n  \"processing_latency_ms\": 808,\n  \"spark_partitions\": 64,\n  \"batch_interval_sec\": 30,\n  \"situation_dist\": {\n    \"NORMAL\": 43,\n    \"TRAFFIC_CONGESTION\": 19,\n    \"FARE_SPIKE\": 59,\n    \"LOW_DEMAND\": 43,\n    \"CRITICAL_ANOMALY\": 80\n  },\n  \"top_anomalies\": [\n    {\n      \"zone\": \"237\",\n      \"hour\": 12,\n      \"situation\": \"CRITICAL_ANOMALY\","
+      }
+    ]
+  }
+}

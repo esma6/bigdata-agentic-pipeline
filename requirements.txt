@@ -1,0 +1,21 @@
+# Gereksinimler
+# pip install -r requirements.txt
+
+# Kafka producer / consumer
+confluent-kafka==2.3.0
+
+# Spark Structured Streaming
+pyspark==3.5.0
+
+# Redis
+redis==5.0.1
+
+# LLM
+groq==0.8.0
+
+# Veri
+pandas==2.1.4
+pyarrow==14.0.2       # Parquet okuma için
+
+# Evaluation
+# (sqlite3 Python standart kütüphanesi — kurulum gerekmez)
