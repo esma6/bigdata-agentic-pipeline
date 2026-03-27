@@ -1,0 +1,49 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Veri dosyaları (büyük, GitHub'a yükleme)
+data/
+*.parquet
+*.csv
+
+# Spark checkpoint (yeniden oluşturulur)
+checkpoints/
+
+# Deney sonuçları (isteğe bağlı — paylaşmak istersen sil bu satırı)
+results/
+agent_logs/
+
+# Evaluation veritabanı
+evaluation/evaluation.db
+*.db
+
+# Ortam değişkenleri — ASLA commit etme
+.env
+.env.local
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Docker volumes (otomatik oluşur)
+kafka-data/
+zookeeper-data/
+
+# Log dosyaları
+*.log
